@@ -1,0 +1,27 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Visual Studio Developer Command Prompt
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build SDRsvcEop.sln
+        shell: cmd
+        run: msbuild SDRsvcEop.sln /p:Configuration=Release /p:Platform=x64 /m
+
+      - name: Upload built executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: SDRsvcEop-x64
+          path: "**/*.exe"
